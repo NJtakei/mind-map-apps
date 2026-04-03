@@ -1,0 +1,150 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f6fb;
+  --panel: #ffffff;
+  --border: #d8deea;
+  --text: #1d2230;
+  --accent: #2d6cdf;
+  --danger: #cc3d3d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans JP", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.topbar {
+  padding: 1rem 1.25rem;
+  background: #1f2840;
+  color: #fff;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.topbar p {
+  margin: 0.2rem 0 0;
+  opacity: 0.85;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 340px) 1fr;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.panel h2 {
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  font-size: 0.9rem;
+  margin: 0.8rem 0 0.4rem;
+}
+
+input,
+button,
+textarea,
+select {
+  width: 100%;
+  font-size: 0.95rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  padding: 0.55rem 0.7rem;
+}
+
+button {
+  cursor: pointer;
+  background: #f6f8ff;
+}
+
+button:hover {
+  border-color: var(--accent);
+}
+
+button.danger {
+  color: #fff;
+  background: var(--danger);
+  border-color: #b43737;
+}
+
+.button-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.map-area {
+  min-height: 70vh;
+}
+
+.hint {
+  margin-top: -0.3rem;
+  font-size: 0.88rem;
+  color: #667;
+}
+
+.map-canvas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-height: 400px;
+  padding: 0.6rem;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  overflow: auto;
+}
+
+.node {
+  display: inline-block;
+  width: fit-content;
+  min-width: 180px;
+  padding: 0.35rem;
+  border: 1px solid #b8c4e2;
+  border-radius: 10px;
+  background: #f9fbff;
+  margin-left: calc(var(--depth, 0) * 24px);
+}
+
+.node.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(45, 108, 223, 0.18);
+}
+
+.node-input {
+  border: none;
+  background: transparent;
+  padding: 0.1rem;
+}
+
+.node-input:focus {
+  outline: none;
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .map-area {
+    min-height: auto;
+  }
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mind Map Apps</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Mind Map Apps</h1>
+      <p>スマホ/PC対応のシンプルなマインドマップ</p>
+    </header>
+
+    <main class="layout">
+      <section class="panel map-area">
+        <h2>マップ</h2>
+        <p class="hint">ノードをタップ/クリックで選択。テキストは直接編集できます。</p>
+        <div id="mapCanvas" class="map-canvas"></div>
+      </section>
+
+      <section class="panel controls">
+        <h2>操作</h2>
+        <label for="mapTitle">マップ名</label>
+        <input id="mapTitle" type="text" placeholder="例: 新規事業アイデア" />
+
+        <div class="button-grid">
+          <button id="addRootBtn">ルート作成</button>
+          <button id="addChildBtn">子ノード追加</button>
+          <button id="deleteBtn" class="danger">選択ノード削除</button>
+          <button id="saveBtn">保存</button>
+          <button id="loadBtn">保存データ読込</button>
+          <button id="newBtn">新規</button>
+          <button id="shareBtn">共有リンク生成</button>
+          <button id="webShareBtn">共有シートで共有</button>
+        </div>
+
+        <label for="shareLink">共有リンク</label>
+        <textarea id="shareLink" rows="2" readonly></textarea>
+
+        <label for="savedMaps">保存済みマップ</label>
+        <select id="savedMaps" size="4"></select>
+      </section>
+    </main>
+
+    <template id="nodeTemplate">
+      <div class="node" draggable="false">
+        <input class="node-input" type="text" />
+      </div>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>

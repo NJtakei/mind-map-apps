@@ -13,6 +13,12 @@
     </header>
 
     <main class="layout">
+      <section class="panel map-area">
+        <h2>マップ</h2>
+        <p class="hint">ノードをタップ/クリックで選択。テキストは直接編集できます。</p>
+        <div id="mapCanvas" class="map-canvas"></div>
+      </section>
+
       <section class="panel controls">
         <h2>操作</h2>
         <label for="mapTitle">マップ名</label>
@@ -22,30 +28,18 @@
           <button id="addRootBtn">ルート作成</button>
           <button id="addChildBtn">子ノード追加</button>
           <button id="deleteBtn" class="danger">選択ノード削除</button>
-        </div>
-
-        <div class="button-grid">
           <button id="saveBtn">保存</button>
           <button id="loadBtn">保存データ読込</button>
           <button id="newBtn">新規</button>
-        </div>
-
-        <div class="button-grid">
           <button id="shareBtn">共有リンク生成</button>
           <button id="webShareBtn">共有シートで共有</button>
         </div>
 
         <label for="shareLink">共有リンク</label>
-        <textarea id="shareLink" rows="3" readonly></textarea>
+        <textarea id="shareLink" rows="2" readonly></textarea>
 
         <label for="savedMaps">保存済みマップ</label>
-        <select id="savedMaps" size="6"></select>
-      </section>
-
-      <section class="panel map-area">
-        <h2>マップ</h2>
-        <p class="hint">ノードをタップ/クリックで選択。テキストは直接編集できます。</p>
-        <div id="mapCanvas" class="map-canvas"></div>
+        <select id="savedMaps" size="4"></select>
       </section>
     </main>
 

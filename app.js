@@ -53,6 +53,17 @@ function dfs(rootId, out = []) {
   return out;
 }
 
+function setSelected(nodeId) {
+  if (state.selectedId === nodeId) return;
+
+  const prev = el.mapCanvas.querySelector(`.node[data-node-id="${state.selectedId}"]`);
+  prev?.classList.remove("selected");
+
+  state.selectedId = nodeId;
+  const next = el.mapCanvas.querySelector(`.node[data-node-id="${nodeId}"]`);
+  next?.classList.add("selected");
+}
+
 function render() {
   el.mapTitle.value = state.map.title;
   el.mapCanvas.innerHTML = "";
@@ -76,9 +87,13 @@ function render() {
       nodeEl.classList.add("selected");
     }
 
-    nodeEl.addEventListener("click", () => {
-      state.selectedId = nodeId;
-      render();
+    nodeEl.addEventListener("click", (event) => {
+      if (event.target === input) return;
+      setSelected(nodeId);
+    });
+
+    input.addEventListener("focus", () => {
+      setSelected(nodeId);
     });
 
     input.addEventListener("input", (event) => {
